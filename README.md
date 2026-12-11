@@ -1,3 +1,23 @@
+# Fork: patched govee2mqtt for tap-to-run and DreamView
+
+This is a fork of [wez/govee2mqtt](https://github.com/wez/govee2mqtt) that carries upstream PR #764 plus fixes that make Govee tap-to-run one-clicks work again, including DreamView "feasts" with their own Effect, from Home Assistant over MQTT.
+
+What it adds on top of PR #764:
+
+* One-clicks are fetched with the Govee app account token, and the DIY-scene 400 on groups is tolerated.
+* Fresh IoT transaction IDs on every one-click replay.
+* DreamView feast steps run the Effect the one-click chose. A feast step with `opType` 2 sets that scene through the Platform API `lightScene`, using the group's scene list only to get `paramId` (0 if the list doesn't have it). If the `lightScene` control call fails, or Govee returns a 200 whose capability status isn't success, the bridge falls back to turning the feast on with `powerSwitch` and logs a warning. Every feast in a one-click runs even when one fails.
+* `/api/oneclicks` shows each feast's chosen Effect in `feasts[].scene` (for example One-click A: feast <feast-id>, Effect id 5).
+* A `Dockerfile` with a Rust build stage (fork-only, for local and NAS builds) and a warn-only size check.
+
+All fixes are meant to go upstream, and this fork goes away once upstream covers them.
+
+* [docs/PDR.md](docs/PDR.md): vision, scope, milestones and decisions
+* [docs/REBUILD.md](docs/REBUILD.md): build, redeploy and rollback on the NAS
+* [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/CHANGELOG.md](docs/CHANGELOG.md)
+
+---
+
 # Govee to MQTT bridge for Home Assistant
 
 This repo provides a `govee` executable whose primary purpose is to act
