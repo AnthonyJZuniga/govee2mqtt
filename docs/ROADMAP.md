@@ -4,7 +4,7 @@ Unbuilt work toward the end goal in [PDR.md](PDR.md). The PR that builds an item
 
 ## M4: Upstream
 
-- Submit the fixes to wez/govee2mqtt: one-click via account token with DIY 400 tolerance, fresh IoT transaction IDs, and DreamView. Leave out the fork-only Dockerfile.
+- Submit the fixes to wez/govee2mqtt: one-click via account token with DIY 400 tolerance, fresh IoT transaction IDs, and DreamView. Leave out the fork-only Dockerfile. Opened as [#772](https://github.com/wez/govee2mqtt/pull/772)/[#773](https://github.com/wez/govee2mqtt/pull/773); awaiting upstream review.
 - Watch upstream PR #764, PR #768 and releases after 2026-12-09.
 
 ## M5: Return to upstream image

@@ -32,7 +32,7 @@ The owner runs the upstream image (`ghcr.io/wez/govee2mqtt:latest`) again, becau
 | M1 | Fork baseline: PR #764 plus the oneclick, transaction and dreamview patches as commits (fork PR #1) | Done (merged) |
 | M2 | General DreamView Effect fix (fork PR #2) | Done (merged) |
 | M3 | NAS build and redeploy on `govee2mqtt:fork`, then removal of `govee2mqtt:pr764` | Done (verified in production 2026-12-10) |
-| M4 | Upstream submission of the fixes | Not started |
+| M4 | Upstream submission of the fixes | Opened (#772, #773); awaiting upstream review |
 | M5 | Return to `ghcr.io/wez/govee2mqtt:latest` once upstream covers one-clicks (account token, fresh transaction IDs) and DreamView feasts | Not started |
 
 Unbuilt work lives in [ROADMAP.md](ROADMAP.md). What shipped lives in [CHANGELOG.md](CHANGELOG.md).
@@ -51,3 +51,6 @@ All decisions are the owner's.
 - 2026-12-10: Hold the PR #1 merge until PR #2 is ready, then merge both. Detail: [CHANGELOG.md](CHANGELOG.md).
 - 2026-12-10: Feast Effects send the verified lightScene call (`{id: twoSceneId, paramId from the scene list, else 0}`) directly, even when `/device/scenes` lacks the id; powerSwitch fallback only if the control call fails or Govee returns a non-success capability status. Detail: [GOVEE-API.md](GOVEE-API.md), [DATA-RULES.md](DATA-RULES.md).
 - 2026-12-10: `govee2mqtt:fork` confirmed working in production by the owner; `pr764` image removed. Detail: [REBUILD.md](REBUILD.md).
+- 2026-12-10: The fork was deleted and re-created clean. Public commits and docs carry no identifying details: no real IDs, device or scene names, IPs, hostnames, NAS paths, or emails other than the owner's GitHub noreply address. Commits are authored as the owner's GitHub noreply identity, and upstream commits hold only the required files.
+- 2026-12-10: Upstream plan is two PRs. [wez/govee2mqtt#772](https://github.com/wez/govee2mqtt/pull/772) has the one-click account-token and fresh-transaction-ID fixes. [#773](https://github.com/wez/govee2mqtt/pull/773) runs DreamView feast steps with the chosen Effect and is stacked on #772. Both build on upstream #764 and leave out the change that overlaps #768. The Co-Authored-By trailers are kept. Detail: [ROADMAP.md](ROADMAP.md).
+- 2026-12-10: No automatic watcher for the upstream PRs; they are checked by hand. Detail: [ROADMAP.md](ROADMAP.md).

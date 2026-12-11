@@ -35,3 +35,5 @@ Append-only history of what shipped. Every PR adds its own entry, worded "Done i
   - New tests: empty list, fetch error, id missing from the list, id in the list (uses its `paramId`), and the built `lightScene` capability. `cargo test` passes 71 of 71.
 
 - 2026-12-10: Verified in production on `govee2mqtt:fork` (main 6e85dd8); One-click A and One-click B set their DreamView Effects. `govee2mqtt:pr764` retired as the rollback image.
+
+- 2026-12-10: Docs/process note (no code change): the fixes were offered upstream as wez/govee2mqtt [#772](https://github.com/wez/govee2mqtt/pull/772) (one-click account token and fresh transaction IDs) and [#773](https://github.com/wez/govee2mqtt/pull/773) (DreamView feast steps with the chosen Effect, stacked on #772).
