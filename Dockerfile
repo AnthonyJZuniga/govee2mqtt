@@ -1,4 +1,12 @@
 ####################################################################################################
+## Rust build (from the repo checkout)
+####################################################################################################
+FROM rust:1-bookworm AS build
+WORKDIR /src
+COPY . .
+RUN cargo build --release
+
+####################################################################################################
 ## Builder
 ####################################################################################################
 FROM --platform=$BUILDPLATFORM alpine:latest AS builder
@@ -14,7 +22,7 @@ RUN adduser \
     "govee"
 
 WORKDIR /work
-COPY docker-target/$TARGETPLATFORM/govee /work
+COPY --from=build /src/target/release/govee /work/govee
 
 # Creates an empty /data dir that we can use to copy and chown in the next stage
 WORKDIR /data
