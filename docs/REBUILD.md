@@ -47,10 +47,10 @@ How to build the fork, redeploy it on the NAS, verify it and roll back. Decision
 
 1. `docker logs govee2mqtt 2>&1 | head -1` shows a fresh start time and the build's version string (it embeds the commit hash; the `pr764` image showed `2026.12.09-172748b0`).
 2. The logs have no `FATAL` line and reach `Wait ...ms for hass to settle on N entity configs`. N was 57 with one-clicks loaded on `pr764`.
-3. On the first start after upgrading to the PR #2 build, expect one fresh `exec-plat/home` fetch: the one-click cache key moved to `one-click-shortcuts-v2`. Starts after that reuse the cache.
+3. On the first start after upgrading to the old fork PR #2 (deleted) build, expect one fresh `exec-plat/home` fetch: the one-click cache key moved to `one-click-shortcuts-v2`. Starts after that reuse the cache.
 4. `curl -s http://localhost:8056/api/oneclicks` lists `One-Click: Default: ...` entries. The DreamView ones show `feasts[].scene`: One-click A has feast <feast-id> with `"scene": {"opType": 2, "id": 5, "name": "<effect-name>"}`, and One-click B has feast <feast-id> with `"scene": {"opType": 2, "id": 61, "name": "<effect-name>"}`.
 5. In Home Assistant, press **One-Click: Default: One-click A** and check the logs show `one-click One-Click: Default: One-click A: setting feast <feast-id> scene <effect-name> (5) via Platform API`, and that the lights switch to Effect id 5. Then press **One-Click: Default: One-click B** and check for `... One-click B: setting feast <feast-id> scene <effect-name> (61) via Platform API`, and that the lights switch to Effect id 61. Each press must change the Effect from the previous one, not bring back the last-used Effect. The log lines above assume the full one-click name is `One-Click: Default: ...`; check the exact name in `/api/oneclicks`.
-6. If the press reports an error with "not set, powered on instead" (for example `scene <effect-name> (5) not set, powered on instead: ...`), the Effect wasn't set and the feast was only powered on, which resumes the last-used Effect. This is a partial failure: HA or the HTTP activation reports an error even though the feast turned on. The log warning before it has "falling back to powerSwitch". This happens only when the `lightScene` control call fails, or when Govee returns a 200 whose capability status isn't success. Since PR #3, a missing Effect id, an empty scene list or a failed scene-list fetch is no longer a failure: the bridge still sends the Effect with `paramId` 0 and logs it ("scene id ... is not in the lightScene list ... sending it with paramId 0" at debug, or "scene list ... unavailable" at warn). Record the result for [DATA-RULES.md](DATA-RULES.md).
+6. If the press reports an error with "not set, powered on instead" (for example `scene <effect-name> (5) not set, powered on instead: ...`), the Effect wasn't set and the feast was only powered on, which resumes the last-used Effect. This is a partial failure: HA or the HTTP activation reports an error even though the feast turned on. The log warning before it has "falling back to powerSwitch". This happens only when the `lightScene` control call fails, or when Govee returns a 200 whose capability status isn't success. Since old fork PR #3 (deleted), a missing Effect id, an empty scene list or a failed scene-list fetch is no longer a failure: the bridge still sends the Effect with `paramId` 0 and logs it ("scene id ... is not in the lightScene list ... sending it with paramId 0" at debug, or "scene list ... unavailable" at warn). Record the result for [DATA-RULES.md](DATA-RULES.md).
 7. An error `not found in Platform API devices` means the feast isn't among the bridge's Platform API devices.
 
 Expected, harmless log lines:
@@ -74,7 +74,7 @@ docker run --rm -v "$PWD":/src -w /src rust:1-bookworm cargo build --release
 docker run --rm -v "$PWD":/src -w /src rust:1-bookworm cargo test
 ```
 
-The result at the fork baseline: build passes and 32 of 32 tests pass. On the PR #2 branch (after the review fixes), `cargo test` passes 66 of 66. To build the image on a dev box: `docker build -t govee2mqtt:fork .`
+The result at the fork baseline: build passes and 32 of 32 tests pass. On the old fork PR #2 (deleted) branch (after the review fixes), `cargo test` passes 66 of 66. To build the image on a dev box: `docker build -t govee2mqtt:fork .`
 
 ## Size check
 

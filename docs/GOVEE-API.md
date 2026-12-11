@@ -19,14 +19,14 @@ Facts learned while fixing this bridge. No keys, tokens, emails or device addres
 - Upstream's struct drops `cmdVal`, so the cache showed it as null. The bridge could only power the feast on, which brings back the last-used Effect.
 - Root cause of One-click A replaying the previous Effect: One-click A is Effect id 5. One-click B is Effect id 61 and only looked right by chance.
 
-### How the bridge runs a feast (PR #2, PR #3)
+### How the bridge runs a feast (old fork PR #2 (deleted), old fork PR #3 (deleted))
 
 - `cmdVal` is kept as raw JSON when one-clicks are parsed, so the feast's Effect is no longer lost. `cmdVal` is decoded leniently: a null or invalid value gives a feast with no scene, and never breaks the whole one-click list.
 - A rule counts as a feast step when `deviceObj.isFeast` is set and `feastId` is not 0. The `cmdType` 52 entry is found anywhere in the rule list.
-- For a feast step with `opType` 2 and a decoded scene, the bridge looks `twoSceneId` up in the device's `/device/scenes` `lightScene` list only to take `paramId` from it, and sends `lightScene` `{"id":<twoSceneId>,"paramId":<from the list, else 0>}` through `POST /router/api/v1/device/control`. Since PR #3, the `lightScene` call is sent even when `/device/scenes` is empty, failed or negatively cached, or doesn't list the id; in those cases `paramId` is 0. No `powerSwitch` is sent first. It logs `one-click {name}: setting feast {id} scene {sceneName} ({sceneId}) via Platform API`.
+- For a feast step with `opType` 2 and a decoded scene, the bridge looks `twoSceneId` up in the device's `/device/scenes` `lightScene` list only to take `paramId` from it, and sends `lightScene` `{"id":<twoSceneId>,"paramId":<from the list, else 0>}` through `POST /router/api/v1/device/control`. Since old fork PR #3 (deleted), the `lightScene` call is sent even when `/device/scenes` is empty, failed or negatively cached, or doesn't list the id; in those cases `paramId` is 0. No `powerSwitch` is sent first. It logs `one-click {name}: setting feast {id} scene {sceneName} ({sceneId}) via Platform API`.
 - The scene lookup uses `fetch_device_scenes`, which is `get_device_scenes` without its `dynamic_scene` capability check. Feast groups may not advertise that capability, and without the lookup they would get an empty list. Only `set_scene_by_id` uses `fetch_device_scenes`; `get_device_scenes` keeps the check for other devices.
-- A failed `/device/scenes` fetch is cached as a failure for 5 minutes (`negative_ttl`). During that window, presses send the Effect with `paramId` 0 (since PR #3) instead of falling back to `powerSwitch`.
-- Since PR #3, when the `lightScene` control call for an `opType` 2 scene fails, or Govee returns a 200 whose capability status isn't success, the bridge logs a warning with "falling back to powerSwitch" and turns the feast on, which resumes the last-used Effect. That feast is still reported as failed:
+- A failed `/device/scenes` fetch is cached as a failure for 5 minutes (`negative_ttl`). During that window, presses send the Effect with `paramId` 0 (since old fork PR #3 (deleted)) instead of falling back to `powerSwitch`.
+- Since old fork PR #3 (deleted), when the `lightScene` control call for an `opType` 2 scene fails, or Govee returns a 200 whose capability status isn't success, the bridge logs a warning with "falling back to powerSwitch" and turns the feast on, which resumes the last-used Effect. That feast is still reported as failed:
   - If the fallback works: `scene {name} ({id}) not set, powered on instead: {reason}`.
   - If the fallback also fails: `scene {name} ({id}) not set: {reason}; powerSwitch fallback also failed: {reason}`.
 - An unknown `opType`, or a `cmdVal` with no usable scene, still powers the feast on with a warning and returns success for that feast.
@@ -58,7 +58,7 @@ Govee-API-Key: <key>
 
 It returned 200 success and switched the group to Effect id 5. No `powerSwitch` was needed.
 
-The live test on 2026-12-10 confirmed that `lightScene` `{"id":N,"paramId":0}` on sku `GeneralGroup` works (HTTP 200, and the owner confirmed it on the lights). Since PR #3 the bridge sends this call directly even when `/device/scenes` is empty, failed, or lacks the id, and uses the scene list only to get `paramId`.
+The live test on 2026-12-10 confirmed that `lightScene` `{"id":N,"paramId":0}` on sku `GeneralGroup` works (HTTP 200, and the owner confirmed it on the lights). Since old fork PR #3 (deleted) the bridge sends this call directly even when `/device/scenes` is empty, failed, or lacks the id, and uses the scene list only to get `paramId`.
 
 Power on a feast (tested by hand 2026-12-10, returned 200 and started the group's last-used Effect):
 
@@ -73,7 +73,7 @@ This only brings back the last-used Effect.
 
 `http://<host>:8056`: `/api/oneclicks`, `/api/oneclick/activate/{name}`, `/api/devices`.
 
-Since PR #2, `/api/oneclicks` shows each one-click's feasts with the Effect they chose in `feasts[].scene`:
+Since old fork PR #2 (deleted), `/api/oneclicks` shows each one-click's feasts with the Effect they chose in `feasts[].scene`:
 
 ```
 "name": "One-Click: Default: One-click A",
