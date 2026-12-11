@@ -4,6 +4,7 @@ Append-only history of what shipped. Every PR adds its own entry, worded "Done i
 
 ## Unreleased
 
+- 2026-12-10: Logged the clean-fork and upstream-PR decisions. Done in PR #1.
 - Fork baseline. Done in PR #1.
   - Fork main is upstream wez/govee2mqtt PR #764 (172748b: scenes `msg: null` crash fix).
   - `oneclick` patch: one-clicks are fetched with the app account token (community login as fallback), and a DIY-scene 400 on groups is tolerated.
